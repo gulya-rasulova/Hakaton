@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Sənəd Yönləndirmə — MVP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>AI Sənəd Yönləndirmə (MVP)</h1>
+    <p class="subtitle">Daxil olan sənədi oxuyur, şöbəni və prioriteti müəyyən edir, operator təsdiqi ilə göndərir.</p>
+
+    <div class="card">
+      <label for="docText"><strong>Sənəd və ya müraciət mətni:</strong></label>
+      <div class="samples">
+        <button type="button" data-sample="0">Nümunə: IT problem</button>
+        <button type="button" data-sample="1">Nümunə: Maliyyə</button>
+        <button type="button" data-sample="2">Nümunə: Təsərrüfat (Təcili)</button>
+      </div>
+      <textarea id="docText" placeholder="Məsələn: Tələbə portalına daxil ola bilmirəm, şifrə xətası verir..."></textarea>
+      <div class="actions">
+        <button type="button" id="analyzeBtn" class="btn-primary">AI ilə Analiz Et</button>
+      </div>
+
+      <div id="resultBox" class="result-box">
+        <div class="row">
+          <div>
+            <label for="deptSelect"><strong>Təklif edilən şöbə:</strong></label>
+            <select id="deptSelect">
+              <option value="IT / Kiberdəstək">IT / Kiberdəstək</option>
+              <option value="Maliyyə və Mühasibatlıq">Maliyyə və Mühasibatlıq</option>
+              <option value="Təsərrüfat / İnfrastruktur">Təsərrüfat / İnfrastruktur</option>
+              <option value="Akademik / Tədris Şöbəsi">Akademik / Tədris Şöbəsi</option>
+              <option value="Ümumi Şöbə">Ümumi Şöbə</option>
+            </select>
+          </div>
+          <div><strong>Prioritet:</strong> <span id="priorityBadge" class="badge medium">Orta</span></div>
+        </div>
+        <p class="summary-line"><strong>Qısa xülasə:</strong> <span id="summaryText"></span></p>
+        <button type="button" id="sendBtn" class="btn-primary btn-success">Təsdiqlə və Göndər</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="queue-header">
+        <h3>Yönləndirilmiş Sənədlər Növbəsi</h3>
+        <div class="queue-controls">
+          <select id="filterDept" aria-label="Şöbə üzrə filter">
+            <option value="ALL">Bütün şöbələr</option>
+            <option value="IT / Kiberdəstək">IT / Kiberdəstək</option>
+            <option value="Maliyyə və Mühasibatlıq">Maliyyə və Mühasibatlıq</option>
+            <option value="Təsərrüfat / İnfrastruktur">Təsərrüfat / İnfrastruktur</option>
+            <option value="Akademik / Tədris Şöbəsi">Akademik / Tədris Şöbəsi</option>
+            <option value="Ümumi Şöbə">Ümumi Şöbə</option>
+          </select>
+          <button type="button" id="clearBtn" class="btn-ghost">Təmizlə</button>
+        </div>
+      </div>
+      <div id="queueContainer" class="empty">Hələ sənəd yönləndirilməyib.</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
